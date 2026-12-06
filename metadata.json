@@ -1,0 +1,6 @@
+{
+  "name": "NoxForm",
+  "description": "Personal workout tracker with daily, weekly, and monthly progress charts, goal notes, workout alarms, and Nox AI training coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

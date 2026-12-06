@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #07080b;
+    --surface: rgba(20, 24, 34, 0.62);
+    --surface-strong: rgba(26, 31, 44, 0.78);
+    --border-subtle: rgba(255, 255, 255, 0.085);
+    --border-specular: rgba(255, 255, 255, 0.16);
+    --primary: #3b82f6;
+    --primary-bright: #60a5fa;
+    --text-primary: #f4f6fa;
+    --text-secondary: #929cb0;
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Safe-area helpers for iOS/Android standalone PWA & mobile viewports */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Obsidian atmospheric refraction backdrop for authentic One UI frosted blur */
+.obsidian-canvas {
+  background-color: #07080b;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 14% -6%, rgba(59, 130, 246, 0.14), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 88% 8%, rgba(96, 165, 250, 0.09), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 50% 108%, rgba(30, 41, 69, 0.24), transparent 65%);
+  background-attachment: fixed;
+}
+
+/* One UI Obsidian Frosted Glass Surface */
+.oneui-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 33, 46, 0.66) 0%,
+    rgba(18, 21, 30, 0.62) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 40px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Semi-Round Liquid Glass Navigation Dock */
+.liquid-glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 43, 60, 0.68) 0%,
+    rgba(16, 19, 28, 0.78) 100%
+  );
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.04),
+    0 16px 36px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Refracted Liquid Glass Active Capsule */
+.liquid-glass-active {
+  background: linear-gradient(
+    180deg,
+    rgba(96, 165, 250, 0.34) 0%,
+    rgba(59, 130, 246, 0.22) 100%
+  );
+  border: 1px solid rgba(147, 197, 253, 0.36);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    0 6px 18px -6px rgba(59, 130, 246, 0.5);
+}
+
+/* Liquid Glass Tactile Round Icon Button (Top-Left Profile / Top-Right Settings) */
+.liquid-glass-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(38, 45, 62, 0.62) 0%,
+    rgba(19, 23, 33, 0.72) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.2),
+    0 8px 20px -10px rgba(0, 0, 0, 0.7);
+}
+
+.liquid-glass-btn:hover {
+  border-color: rgba(147, 197, 253, 0.32);
+  background: linear-gradient(
+    180deg,
+    rgba(46, 55, 76, 0.72) 0%,
+    rgba(24, 29, 42, 0.78) 100%
+  );
+}
+
+/* Frosted Sheet / Modal Surface */
+.oneui-sheet {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 25, 36, 0.94) 0%,
+    rgba(11, 13, 20, 0.97) 100%
+  );
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 64px -16px rgba(0, 0, 0, 0.92);
+}
+
+/* Subtle Obsidian Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
